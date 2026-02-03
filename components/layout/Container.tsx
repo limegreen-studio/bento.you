@@ -5,6 +5,9 @@ import { X, LayoutTemplate, Square, LayoutGrid } from 'lucide-react';
 import RGL, { Layout as RGLLayout } from 'react-grid-layout';
 import WidthProvider from './WidthProvider';
 import { motion } from 'framer-motion';
+import { MouseTrackingContainer } from './MouseTrackingContainer';
+import { TextureButtonWrapper } from '@/components/ui/TextureButtonWrapper';
+import { ThemeId } from '@/components/ui/SettingsMenu';
 
 // Force import of Responsive from the library, handling various module formats
 let Responsive: any;
@@ -55,11 +58,26 @@ interface ContainerProps {
     onDeleteBlock: (id: string) => void;
     onLayoutChange: (blocks: Block[]) => void;
     isLandingPage?: boolean;
+    currentTheme?: ThemeId;
 }
 
-const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock, onLayoutChange, isLandingPage = false }) => {
+const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock, onLayoutChange, isLandingPage = false, currentTheme }) => {
     const [currentBreakpoint, setCurrentBreakpoint] = useState<string>('lg');
     const currentBreakpointRef = React.useRef<string>('lg');
+
+    // Theme-based block styling
+    const getBlockClassName = () => {
+        switch(currentTheme) {
+            case 'dither':
+                return 'bg-zinc-900/80 dark:bg-zinc-900/80';
+            case 'calm-frosted':
+                return 'bg-white/25 backdrop-blur-[40px] saturate-[180%] border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-1px_0_rgba(255,255,255,0.2)]';
+            case 'shadcn-white':
+                return 'bg-white border border-zinc-200 shadow-sm';
+            default:
+                return 'bg-white dark:bg-zinc-900';
+        }
+    };
 
     const handleBreakpointChange = useCallback((newBreakpoint: string) => {
         currentBreakpointRef.current = newBreakpoint;
@@ -234,7 +252,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
     };
 
     return (
-        <div className="w-full mx-auto p-4 md:p-8 mb-32">
+        <div className={`w-full mx-auto p-4 md:p-8 mb-32 ${currentTheme === 'calm-frosted' ? 'calm-frosted-theme' : currentTheme === 'dither' ? 'dither-theme' : 'shadcn-white-theme'}`}>
             <ResponsiveGridLayout
                 className="layout"
                 layouts={layouts}
@@ -332,13 +350,13 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                 <motion.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
-                                    className="absolute inset-0 border-2 border-indigo-500/50 rounded-3xl pointer-events-none z-0"
+                                    className="absolute inset-0 border-2 border-indigo-500/50 rounded-xl pointer-events-none z-0"
                                 />
                             )}
 
                             {/* DRAG HANDLE OVERLAY: Only visible in edit mode. */}
                             {isEditMode && (
-                                <div className="grid-drag-handle absolute inset-0 z-20 cursor-move rounded-3xl group-hover/container:bg-white/5 transition-colors">
+                                <div className="grid-drag-handle absolute inset-0 z-20 cursor-move rounded-xl  group-hover/container:bg-white/5 transition-colors">
                                     {/* Optional: Add a visual indicator in the center or corner if desired, 
                                     but for now keep it minimal as an invisible tap target */}
                                 </div>
@@ -351,43 +369,74 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                 transition={{ duration: 0.4, delay: hasAnimated ? 0 : index * 0.05 }}
                                 className="w-full h-full"
                             >
-                                {/* Subtle rainbow glow effect behind the bento grid blocks */}
-                                <div className="absolute -inset-[2px] bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-[2rem] blur opacity-25 group-hover/container:opacity-60 transition duration-500 pointer-events-none -z-10"></div>
+                                <div className="absolute -inset-[2px] rounded-[2rem] blur opacity-25 group-hover/container:opacity-60 transition duration-500 pointer-events-none -z-10"></div>
 
-                                <div className={`w-full h-full transition-all duration-300 ${isEditMode && !isLandingPage ? 'opacity-90 scale-[0.98]' : ''} bg-white dark:bg-zinc-900 rounded-3xl shadow-sm overflow-hidden select-none`}>
-                                    <BlockRenderer block={block} />
-                                </div>
+                                {currentTheme === 'dither' ? (
+                                    <MouseTrackingContainer enabled={true} className="w-full h-full" blockClassName={getBlockClassName()}>
+                                        <div className={`w-full h-full transition-all duration-300 ${isEditMode && !isLandingPage ? 'opacity-90 scale-[0.98]' : ''} rounded-xl overflow-hidden select-none`}>
+                                            <BlockRenderer block={block} currentTheme={currentTheme} />
+                                        </div>
+                                    </MouseTrackingContainer>
+                                ) : (
+                                    <div className={`w-full h-full transition-all duration-300 ${isEditMode && !isLandingPage ? 'opacity-90 scale-[0.98]' : ''} ${getBlockClassName()} rounded-xl overflow-hidden select-none`}>
+                                        <BlockRenderer block={block} currentTheme={currentTheme} />
+                                    </div>
+                                )}
                             </motion.div>
 
                             {/* Delete Button - Outside the drag handle for separate clicking */}
                             {isEditMode && !isLandingPage && (
-                                <button
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        e.stopPropagation();
-                                        onDeleteBlock(block.id);
-                                    }}
-                                    onMouseDown={(e) => e.stopPropagation()}
-                                    className="absolute -top-3 -right-3 z-[100] bg-red-500 text-white p-1.5 rounded-full shadow-lg opacity-100 transition-all hover:bg-red-600 hover:scale-110 cursor-pointer"
-                                >
-                                    <X className="w-4 h-4" />
-                                </button>
+                                currentTheme === 'shadcn-white' ? (
+                                    <div className="absolute -top-3 -right-3 z-[100]">
+                                        <TextureButtonWrapper
+                                            onClick={(e) => {
+                                                e?.preventDefault();
+                                                e?.stopPropagation();
+                                                onDeleteBlock(block.id);
+                                            }}
+                                            variant="danger"
+                                            className="p-1.5 rounded-full opacity-100 transition-all hover:scale-110 cursor-pointer"
+                                        >
+                                            <X className="w-4 h-4" />
+                                        </TextureButtonWrapper>
+                                    </div>
+                                ) : (
+                                    <button
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            onDeleteBlock(block.id);
+                                        }}
+                                        onMouseDown={(e) => e.stopPropagation()}
+                                        className="absolute -top-3 -right-3 z-[100] bg-red-500 text-white p-1.5 rounded-full lg opacity-100 transition-all hover:bg-red-600 hover:scale-110 cursor-pointer"
+                                    >
+                                        <X className="w-4 h-4" />
+                                    </button>
+                                )
                             )}
 
                             {/* Resize Controls - Outside the drag handle */}
                             {isEditMode && (
                                 <div
-                                    className="absolute -bottom-12 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1 bg-black/90 dark:bg-zinc-800/90 backdrop-blur-md text-white px-2 py-1.5 rounded-full shadow-2xl opacity-0 group-hover/container:opacity-100 transition-opacity duration-200 delay-300 group-hover/container:delay-0 border border-white/10"
+                                    className={`absolute -bottom-12 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1 backdrop-blur-md text-white px-2 py-1.5 rounded-full 2xl opacity-0 group-hover/container:opacity-100 transition-opacity duration-200 delay-300 group-hover/container:delay-0 border ${
+                                        currentTheme === 'calm-frosted' 
+                                            ? 'bg-black/70 border-black/20' 
+                                            : 'bg-black/90 dark:bg-zinc-800/90 border-white/10'
+                                    }`}
                                     onMouseDown={(e) => e.stopPropagation()}
                                 >
                                     {/* 1x1 Small */}
                                     <button
                                         onClick={() => handleResize(block.id, 1, 1)}
-                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${block.w === 1 && block.h === 1 ? 'bg-white/30 text-white' : 'text-white/70'}`}
+                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
+                                            block.w === 1 && block.h === 1 
+                                                ? 'bg-white/30 text-white' 
+                                                : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
+                                        }`}
                                         title="Small"
                                     >
                                         <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                            <rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                                            <rect x="2" y="2" width="10" height="10" rx="2" stroke="white" strokeWidth="1.5" fill="none" />
                                         </svg>
                                     </button>
 
@@ -395,11 +444,15 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     {!(block.type === 'social' && block.data.platform === 'github') && (
                                         <button
                                             onClick={() => handleResize(block.id, 2, 1)}
-                                            className={`p-2 rounded-full hover:bg-white/20 transition-colors ${block.w === 2 && block.h === 1 ? 'bg-white/30 text-white' : 'text-white/70'}`}
+                                            className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
+                                                block.w === 2 && block.h === 1 
+                                                    ? 'bg-white/30 text-white' 
+                                                    : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
+                                            }`}
                                             title="Wide"
                                         >
                                             <svg width="20" height="14" viewBox="0 0 20 14" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                                <rect x="2" y="2" width="16" height="10" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                                                <rect x="2" y="2" width="16" height="10" rx="2" stroke="white" strokeWidth="1.5" fill="none" />
                                             </svg>
                                         </button>
                                     )}
@@ -407,22 +460,30 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     {/* 1x2 Vertical (Tall) */}
                                     <button
                                         onClick={() => handleResize(block.id, 1, 2)}
-                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${block.w === 1 && block.h === 2 ? 'bg-white/30 text-white' : 'text-white/70'}`}
+                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
+                                            block.w === 1 && block.h === 2 
+                                                ? 'bg-white/30 text-white' 
+                                                : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
+                                        }`}
                                         title="Tall"
                                     >
                                         <svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                            <rect x="2" y="2" width="10" height="16" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                                            <rect x="2" y="2" width="10" height="16" rx="2" stroke="white" strokeWidth="1.5" fill="none" />
                                         </svg>
                                     </button>
 
                                     {/* 2x2 Large */}
                                     <button
                                         onClick={() => handleResize(block.id, 2, 2)}
-                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${block.w === 2 && block.h === 2 ? 'bg-white/30 text-white' : 'text-white/70'}`}
+                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
+                                            block.w === 2 && block.h === 2 
+                                                ? 'bg-white/30 text-white' 
+                                                : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
+                                        }`}
                                         title="Large"
                                     >
                                         <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                            <rect x="2" y="2" width="16" height="16" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                                            <rect x="2" y="2" width="16" height="16" rx="2" stroke="white" strokeWidth="1.5" fill="none" />
                                         </svg>
                                     </button>
                                 </div>

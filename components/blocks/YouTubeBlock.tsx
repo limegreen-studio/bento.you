@@ -21,7 +21,7 @@ const YouTubeBlock: React.FC<YouTubeBlockProps> = ({ block }) => {
 
     if (videoId) {
         return (
-            <div className="w-full h-full rounded-3xl overflow-hidden bg-black relative group">
+            <div className="w-full h-full rounded-xl overflow-hidden bg-black relative group">
                 <iframe
                     width="100%"
                     height="100%"
@@ -44,12 +44,12 @@ const YouTubeBlock: React.FC<YouTubeBlockProps> = ({ block }) => {
         <Link
             href={data.url || '#'}
             target="_blank"
-            className="w-full h-full flex flex-col items-center justify-center gap-3 p-4 rounded-3xl transition-all duration-300 hover:scale-[1.02] hover:shadow-lg bg-red-600 text-white"
+            className="w-full h-full flex flex-col items-center justify-center gap-3 p-4 rounded-xl transition-all duration-200 hover:scale-[1.02] hover:shadow-lg bg-red-600 text-white"
         >
             <Youtube className="w-10 h-10" />
             <div className="text-center">
-                <span className="font-bold text-lg block">{data.title || "YouTube"}</span>
-                <span className="text-red-100 text-sm">Subscribe</span>
+                <span className="font-semibold text-[1rem] block">{data.title || "YouTube"}</span>
+                <span className="text-red-100 text-[0.875rem]">Subscribe</span>
             </div>
         </Link>
     );

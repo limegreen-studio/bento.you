@@ -7,7 +7,7 @@ export default function Loading() {
             {/* Sticky Sidebar Skeleton (Desktop) / Centered Header (Mobile) */}
             <div className="mb-12 lg:mb-0 lg:w-[350px] lg:shrink-0 flex flex-col items-center lg:items-start text-center lg:text-left gap-6 animate-pulse">
                 {/* Avatar */}
-                <Skeleton className="h-32 w-32 rounded-full shadow-xl ring-4 ring-white dark:ring-zinc-800" />
+                <Skeleton className="h-32 w-32 rounded-full xl ring-4 ring-white dark:ring-zinc-800" />
 
                 {/* Text Info */}
                 <div className="flex flex-col items-center lg:items-start gap-4 w-full">

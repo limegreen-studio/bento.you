@@ -31,7 +31,7 @@ interface ProfileClientProps {
 export default function ProfileClient({ user, isOwner = false }: ProfileClientProps) {
     const [isEditMode, setIsEditMode] = useState(false);
     const [isPreviewMode, setIsPreviewMode] = useState(false);
-    const [currentTheme, setCurrentTheme] = useState<ThemeId>((user.theme as ThemeId) || 'tokyo-night');
+    const [currentTheme, setCurrentTheme] = useState<ThemeId>((user.theme as ThemeId) || 'shadcn-white');
     const [isSaving, setIsSaving] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
 
@@ -116,7 +116,7 @@ export default function ProfileClient({ user, isOwner = false }: ProfileClientPr
 
     // Toggle dark mode class based on theme
     useEffect(() => {
-        const darkThemes: ThemeId[] = ['stars'];
+        const darkThemes: ThemeId[] = ['dither'];
         const isDark = darkThemes.includes(currentTheme);
 
         if (isDark) {
@@ -438,7 +438,7 @@ export default function ProfileClient({ user, isOwner = false }: ProfileClientPr
 
                     {/* Status Indicator */}
                     {isOwner && (
-                        <div className={`fixed bottom-4 right-4 z-50 bg-white dark:bg-zinc-800 px-3 py-1.5 rounded-full shadow-lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium transition-opacity duration-300 ${isSaving ? 'opacity-100' : 'opacity-0'}`}>
+                        <div className={`fixed bottom-4 right-4 z-50 bg-white dark:bg-zinc-800 px-3 py-1.5 rounded-full lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium transition-opacity duration-300 ${isSaving ? 'opacity-100' : 'opacity-0'}`}>
                             {isSaving ? 'Saving...' : 'Saved'}
                         </div>
                     )}
@@ -465,7 +465,7 @@ export default function ProfileClient({ user, isOwner = false }: ProfileClientPr
                             >
                                 <div className={`flex flex-col items-center justify-center text-center gap-6 ${!isPreviewMode ? 'lg:flex-row lg:items-center lg:text-left' : ''}`}>
                                     <div className="relative group/avatar shrink-0">
-                                        <div className="w-32 h-32 rounded-full overflow-hidden ring-4 ring-white dark:ring-zinc-800 shadow-2xl relative bg-zinc-100">
+                                        <div className="w-32 h-32 rounded-full overflow-hidden ring-4 ring-white dark:ring-zinc-800 2xl relative bg-zinc-100">
                                             <img
                                                 src={avatar || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop"}
                                                 alt={username}
@@ -508,6 +508,7 @@ export default function ProfileClient({ user, isOwner = false }: ProfileClientPr
                                     isEditMode={isEditMode}
                                     onDeleteBlock={handleDeleteBlock}
                                     onLayoutChange={handleLayoutChange}
+                                    currentTheme={currentTheme}
                                 />
                             </div>
 
@@ -596,10 +597,10 @@ export default function ProfileClient({ user, isOwner = false }: ProfileClientPr
                     {/* Settings Button & Menu (Only for Owner) */}
                     {isOwner && (
                         <>
-                            <div className="fixed bottom-8 left-8 z-50">
+                            <div className="fixed bottom-8 left-8 md:bottom-8 md:left-8 top-8 left-8 md:top-auto z-50">
                                 <button
                                     onClick={() => setIsSettingsOpen(!isSettingsOpen)}
-                                    className="group relative p-3 bg-white dark:bg-zinc-900 rounded-full shadow-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-all hover:scale-110 active:scale-95"
+                                    className="group relative p-3 bg-white dark:bg-zinc-900 rounded-full lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-all hover:scale-110 active:scale-95"
                                     title="Settings"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 7h-9" /><path d="M14 17H5" /><circle cx="17" cy="17" r="3" /><circle cx="7" cy="7" r="3" /></svg>

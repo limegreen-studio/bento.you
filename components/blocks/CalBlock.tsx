@@ -14,7 +14,7 @@ const CalBlock: React.FC<CalBlockProps> = ({ block }) => {
         <Link
             href={data.url || '#'}
             target="_blank"
-            className="w-full h-full flex flex-col justify-between p-5 rounded-3xl transition-all duration-300 hover:scale-[1.02] hover:shadow-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white group"
+            className="w-full h-full flex flex-col justify-between p-5 rounded-xl transition-all duration-200 hover:scale-[1.02] hover:shadow-lg bg-card border border-border text-foreground group"
         >
             <div className="flex justify-between items-start">
                 <div className="bg-zinc-100 dark:bg-zinc-800 p-2.5 rounded-full">
@@ -24,8 +24,8 @@ const CalBlock: React.FC<CalBlockProps> = ({ block }) => {
             </div>
 
             <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1 block">Book a Call</span>
-                <span className="font-bold text-xl leading-tight block">{data.title || "Let's meet"}</span>
+                <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground mb-1 block">Book a Call</span>
+                <span className="font-semibold text-[1.25rem] leading-tight block">{data.title || "Let's meet"}</span>
             </div>
 
             {/* Cal.com Brand Strip */}

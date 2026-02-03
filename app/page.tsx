@@ -109,7 +109,7 @@ export default function LandingPage() {
 
           {/* Content */}
           <div className="space-y-10 relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-zinc-200 shadow-sm rounded-full text-xs font-bold tracking-wide uppercase text-zinc-600">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-zinc-200 sm rounded-full text-xs font-bold tracking-wide uppercase text-zinc-600">
               <Sparkles className="w-3 h-3 text-purple-500" />
               <span>v1.0 Public Beta</span>
             </div>
@@ -118,7 +118,7 @@ export default function LandingPage() {
               Your Internet <br className="hidden md:block" />
               Identity. <br className="hidden md:block" />
               <span className="relative inline-block mt-2">
-                <span className="relative z-10 px-4 py-2 bg-black text-white -rotate-2 inline-block rounded-lg shadow-xl transform origin-bottom-left hover:rotate-0 hover:scale-105 transition-all duration-300 cursor-default">
+                <span className="relative z-10 px-4 py-2 bg-black text-white -rotate-2 inline-block rounded-lg xl transform origin-bottom-left hover:rotate-0 hover:scale-105 transition-all duration-300 cursor-default">
                   Curated.
                 </span>
                 {/* Decorative underline/scribble could go here */}
@@ -132,9 +132,9 @@ export default function LandingPage() {
             <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4">
               <Link
                 href="/profiler"
-                className="group relative px-8 py-4 bg-zinc-900 text-white rounded-full text-lg font-bold overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl hover:shadow-purple-500/20"
+                className="group relative px-8 py-4 bg-zinc-900 text-white rounded-full text-lg font-bold overflow-hidden transition-all hover:scale-105 active:scale-95 xl hover:2xl hover:purple-500/20"
               >
-                <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
+                <div className="absolute inset-0 w-full h-full  o-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
                 <span className="relative z-10 flex items-center gap-2">
                   Claim your Bento <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>
@@ -162,7 +162,7 @@ export default function LandingPage() {
             <div className="relative w-[380px] h-[780px] transition-all duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 rotate-y-[-6deg] rotate-x-[4deg] preserve-3d">
 
               {/* Phone Bezel */}
-              <div className="absolute inset-0 bg-white rounded-[3.5rem] shadow-2xl border-[8px] border-zinc-900 overflow-hidden ring-1 ring-zinc-900/5">
+              <div className="absolute inset-0 bg-white rounded-[3.5rem] 2xl border-[8px] border-zinc-900 overflow-hidden ring-1 ring-zinc-900/5">
 
                 {/* Dynamic Island / Notch */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 h-7 w-32 bg-black rounded-b-3xl z-50 flex items-center justify-center">
@@ -176,7 +176,7 @@ export default function LandingPage() {
 
                   {/* Profile Header */}
                   <div className="flex flex-col items-center gap-4 mb-2 relative z-10 px-5 pointer-events-none select-none">
-                    <div className="w-24 h-24 rounded-full bg-zinc-100 overflow-hidden ring-4 ring-white shadow-lg">
+                    <div className="w-24 h-24 rounded-full bg-zinc-100 overflow-hidden ring-4 ring-white lg">
                       <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=2662&auto=format&fit=crop" alt="Profile" className="w-full h-full object-cover" />
                     </div>
                     <div className="text-center">
@@ -201,10 +201,10 @@ export default function LandingPage() {
               </div>
 
               {/* Floating Elements (Re-styled) */}
-              <div className="absolute top-[15%] right-[-30px] w-16 h-16 bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center justify-center rotate-12 animate-[bounce_3s_infinite] z-50">
+              <div className="absolute top-[15%] right-[-30px] w-16 h-16 bg-white rounded-2xl [0_8px_30px_rgb(0,0,0,0.12)] flex items-center justify-center rotate-12 animate-[bounce_3s_infinite] z-50">
                 <span className="text-2xl">🔥</span>
               </div>
-              <div className="absolute bottom-[20%] left-[-40px] px-4 py-2 bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] -rotate-6 animate-[pulse_4s_infinite] z-50 flex items-center gap-2">
+              <div className="absolute bottom-[20%] left-[-40px] px-4 py-2 bg-white rounded-full [0_8px_30px_rgb(0,0,0,0.12)] -rotate-6 animate-[pulse_4s_infinite] z-50 flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                 <span className="text-xs font-bold text-zinc-800">Available</span>
 

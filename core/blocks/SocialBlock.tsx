@@ -49,20 +49,20 @@ const SocialBlock: React.FC<SocialBlockProps> = ({ block }) => {
     const getBgColor = () => {
         // If generic with favicon, keep it simple/white or dark but distinct
         if (data.platform === 'generic' || !data.platform) {
-            return 'bg-white text-black dark:bg-zinc-800 dark:text-white border border-zinc-200 dark:border-zinc-700';
+            return 'bg-white text-black dark:bg-zinc-800 dark:text-white ';
         }
 
         switch (data.platform) {
             case 'github': return 'bg-zinc-900 text-white';
             // X / Twitter - Sleek Dark Gradient
-            case 'twitter': return 'bg-gradient-to-br from-zinc-700 via-zinc-900 to-black text-white border border-zinc-700/50';
+            case 'twitter': return ' o-br from-zinc-700 via-zinc-900 to-black text-white border border-zinc-700/50';
             case 'linkedin': return 'bg-blue-700 text-white';
             case 'youtube': return 'bg-red-600 text-white';
             // Instagram - Brand Gradient
-            case 'instagram': return 'bg-gradient-to-bl from-fuchsia-600 via-rose-500 to-amber-500 text-white';
+            case 'instagram': return ' o-bl from-fuchsia-600 via-rose-500 to-amber-500 text-white';
             // Spotify - Vibrant Green Gradient
-            case 'spotify': return 'bg-gradient-to-br from-green-500 via-emerald-500 to-teal-600 text-white';
-            default: return 'bg-white text-black dark:bg-zinc-800 dark:text-white border border-zinc-200 dark:border-zinc-700';
+            case 'spotify': return ' o-br from-green-500 via-emerald-500 to-teal-600 text-white';
+            default: return 'bg-white text-black dark:bg-zinc-800 dark:text-white';
         }
     };
 
@@ -70,7 +70,7 @@ const SocialBlock: React.FC<SocialBlockProps> = ({ block }) => {
         <Link
             href={data.url || '#'}
             target="_blank"
-            className={`w-full h-full flex flex-col items-center justify-center gap-2 p-4 rounded-3xl transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${getBgColor()}`}
+            className={`w-full h-full flex flex-col items-center justify-center gap-2 p-4 rounded-3xl transition-all duration-300 hover:scale-[1.02] hover:lg ${getBgColor()}`}
         >
             {renderIcon()}
             <span className="font-semibold text-sm truncate max-w-full px-2">{data.title || data.platform || "Link"}</span>

@@ -105,9 +105,9 @@ export default function Home() {
             <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[100px]" />
             <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[100px]" />
 
-            <div className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-3xl shadow-xl border border-zinc-100 dark:border-zinc-800 p-8 relative z-10">
+            <div className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-3xl xl border border-zinc-100 dark:border-zinc-800 p-8 relative z-10">
                 <div className="text-center mb-8">
-                    <div className="w-16 h-16 bg-black dark:bg-white rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg transform -rotate-6">
+                    <div className="w-16 h-16 bg-black dark:bg-white rounded-2xl mx-auto flex items-center justify-center mb-4 lg transform -rotate-6">
                         <Layout className="w-8 h-8 text-white dark:text-black" />
                     </div>
                     <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">Claim your Bento</h1>
@@ -139,7 +139,7 @@ export default function Home() {
                                 className="hidden"
                                 accept="image/*"
                             />
-                            <div className="absolute bottom-0 right-0 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center border-2 border-white shadow-sm pointer-events-none">
+                            <div className="absolute bottom-0 right-0 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center border-2 border-white sm pointer-events-none">
                                 <span className="text-xs font-bold">+</span>
                             </div>
                         </div>
@@ -147,8 +147,8 @@ export default function Home() {
 
                     <div className="space-y-4">
                         <div className="group relative transition-all duration-300 hover:scale-[1.01]">
-                            <div className="absolute -inset-[2px] bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-[2rem] blur opacity-25 group-hover:opacity-60 transition duration-500"></div>
-                            <div className="relative flex items-center bg-white dark:bg-zinc-900 rounded-3xl p-1.5 shadow-xl transition-colors">
+                            <div className="absolute -inset-[2px]  rounded-[2rem] blur opacity-25 group-hover:opacity-60 transition duration-500"></div>
+                            <div className="relative flex items-center bg-white dark:bg-zinc-900 rounded-3xl p-1.5 xl transition-colors">
                                 <div className="flex items-center gap-2 bg-zinc-100 dark:bg-zinc-800/80 backdrop-blur px-4 py-3 rounded-2xl text-zinc-500 dark:text-zinc-400 font-medium text-sm select-none">
                                     <span>bento.me</span>
                                     <span className="text-zinc-300 dark:text-zinc-600">/</span>
@@ -166,8 +166,8 @@ export default function Home() {
                         </div>
 
                         <div className="group relative transition-all duration-300 hover:scale-[1.01]">
-                            <div className="absolute -inset-[2px] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-[2rem] blur opacity-10 group-hover:opacity-40 transition duration-500"></div>
-                            <div className="relative bg-white dark:bg-zinc-900 rounded-3xl p-4 shadow-xl border-2 border-transparent focus-within:border-zinc-100 dark:focus-within:border-zinc-800 transition-all">
+                            <div className="absolute -inset-[2px]  o-r from-blue-600 via-indigo-600 to-purple-600 rounded-[2rem] blur opacity-10 group-hover:opacity-40 transition duration-500"></div>
+                            <div className="relative bg-white dark:bg-zinc-900 rounded-3xl p-4 xl border-2 border-transparent focus-within:border-zinc-100 dark:focus-within:border-zinc-800 transition-all">
                                 <label className="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 ml-1">
                                     Bio
                                 </label>
@@ -192,7 +192,7 @@ export default function Home() {
                             <span>Creating...</span>
                         ) : (
                             <>
-                                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-full blur opacity-30 group-hover:opacity-70 transition duration-500"></div>
+                                <div className="absolute -inset-0.5  rounded-full blur opacity-30 group-hover:opacity-70 transition duration-500"></div>
                                 <span className="relative flex items-center gap-2">
                                     Create Bento <ArrowRight className="w-4 h-4" />
                                 </span>

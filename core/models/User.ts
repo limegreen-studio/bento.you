@@ -35,7 +35,7 @@ const UserSchema = new Schema(
     bio: { type: String, default: "" },
     avatar: { type: String, default: "" },
     blocks: { type: [BlockSchema], default: [] },
-    theme: { type: String, default: "hero" },
+    theme: { type: String, default: "shadcn-white" },
   },
   { timestamps: true },
 );

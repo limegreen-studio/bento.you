@@ -177,7 +177,7 @@ export default function ImageCropper({ imageSrc, onCrop, onCancel }: ImageCroppe
             <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-white dark:bg-zinc-900 rounded-2xl p-6 shadow-2xl w-full max-w-md flex flex-col items-center"
+                className="bg-white dark:bg-zinc-900 rounded-2xl p-6 2xl w-full max-w-md flex flex-col items-center"
             >
                 <div className="text-center mb-6">
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Adjust Photo</h3>
@@ -186,7 +186,7 @@ export default function ImageCropper({ imageSrc, onCrop, onCancel }: ImageCroppe
 
                 {/* Cropping Area */}
                 <div
-                    className="relative w-[280px] h-[280px] rounded-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 border-4 border-white dark:border-zinc-700 shadow-inner cursor-move touch-none"
+                    className="relative w-[280px] h-[280px] rounded-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 border-4 border-white dark:border-zinc-700 inner cursor-move touch-none"
                     onMouseDown={handleMouseDown}
                     onMouseMove={handleMouseMove}
                     onMouseUp={handleMouseUp}

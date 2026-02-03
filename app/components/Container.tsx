@@ -137,7 +137,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                             </div>
                         )}
 
-                        <div className={`w-full h-full transition-all duration-300 ${isEditMode ? 'opacity-90 ring-2 ring-indigo-500/20' : ''} bg-white dark:bg-zinc-900 rounded-3xl shadow-sm overflow-hidden select-none`}>
+                        <div className={`w-full h-full transition-all duration-300 ${isEditMode ? 'opacity-90 ring-2 ring-indigo-500/20' : ''} bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden select-none`}>
                             <BlockRenderer block={block} />
                         </div>
 
@@ -150,7 +150,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     onDeleteBlock(block.id);
                                 }}
                                 onMouseDown={(e) => e.stopPropagation()}
-                                className="absolute -top-3 -right-3 z-[100] bg-red-500 text-white p-1.5 rounded-full shadow-lg opacity-100 transition-all hover:bg-red-600 hover:scale-110 cursor-pointer"
+                                className="absolute -top-3 -right-3 z-[100] bg-red-500 text-white p-1.5 rounded-full lg opacity-100 transition-all hover:bg-red-600 hover:scale-110 cursor-pointer"
                             >
                                 <X className="w-4 h-4" />
                             </button>
@@ -159,7 +159,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                         {/* Resize Controls - Outside the drag handle */}
                         {isEditMode && (
                             <div
-                                className="absolute -bottom-14 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1 bg-black text-white px-2 py-1.5 rounded-full shadow-xl opacity-0 group-hover/container:opacity-100 transition-opacity"
+                                className="absolute -bottom-14 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1 bg-black text-white px-2 py-1.5 rounded-full xl opacity-0 group-hover/container:opacity-100 transition-opacity"
                                 onMouseDown={(e) => e.stopPropagation()}
                             >
                                 {/* 1x1 Small */}

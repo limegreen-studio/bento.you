@@ -23,7 +23,7 @@ export default function NotFound() {
                 <div className="pt-6">
                     <Link
                         href="/"
-                        className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-zinc-900 rounded-full hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 transition-all duration-200 shadow-lg hover:scale-105 active:scale-95"
+                        className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-zinc-900 rounded-full hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 transition-all duration-200 lg hover:scale-105 active:scale-95"
                     >
                         Create your own Bento
                     </Link>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Check, Copy, Twitter, Linkedin, MessageCircle } from 'lucide-react';
+import { TextureButtonWrapper } from './TextureButtonWrapper';
 
 interface ShareModalProps {
     isOpen: boolean;
@@ -66,21 +67,23 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose, usernam
             />
 
             {/* Modal Card */}
-            <div className="relative w-full max-w-sm bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl ring-1 ring-zinc-900/5 overflow-hidden animate-in fade-in zoom-in-95 duration-200 p-6 flex flex-col gap-6">
+            <div className="relative w-full max-w-sm bg-card rounded-xl shadow-2xl ring-1 ring-border overflow-hidden animate-in fade-in zoom-in-95 duration-200 p-6 flex flex-col gap-6">
 
                 {/* Header */}
                 <div className="flex items-center justify-center relative">
-                    <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Share Profile</h3>
-                    <button
+                    <h3 className="text-[1rem] font-semibold text-foreground">Share Profile</h3>
+                    <TextureButtonWrapper
                         onClick={onClose}
-                        className="absolute right-0 p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                        variant="secondary"
+                        size="icon"
+                        className="absolute right-0"
                     >
                         <X className="w-5 h-5" />
-                    </button>
+                    </TextureButtonWrapper>
                 </div>
 
                 {/* Preview Card */}
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 p-6 flex flex-col items-center justify-center text-center text-zinc-900 dark:text-white shadow-lg group">
+                <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-800 p-6 flex flex-col items-center justify-center text-center text-foreground shadow-lg group">
 
                     <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
 
@@ -93,15 +96,15 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose, usernam
                             />
                         </div>
                         <div>
-                            <h4 className="font-bold text-xl">@{username}</h4>
-                            <p className="text-sm text-zinc-500 dark:text-zinc-400 font-medium max-w-[200px] truncate">
+                            <h4 className="font-semibold text-[1.25rem]">@{username}</h4>
+                            <p className="text-[0.875rem] text-muted-foreground font-medium max-w-[200px] truncate">
                                 {bio || "Designer & Developer"}
                             </p>
                         </div>
                     </div>
 
                     <div className="absolute bottom-4 left-0 right-0 flex justify-center">
-                        <span className="text-[10px] font-bold uppercase tracking-widest opacity-70">
+                        <span className="text-[0.625rem] font-semibold uppercase tracking-widest opacity-70">
                             Bento
                         </span>
                     </div>
@@ -109,55 +112,59 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose, usernam
 
                 {/* Main Copy Link Action */}
                 <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2 p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
+                    <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-border">
                         <div className="flex-1 min-w-0 px-2">
-                            <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate font-mono">
+                            <p className="text-[0.75rem] text-muted-foreground truncate font-mono">
                                 {url.replace(/^https?:\/\//, '')}
                             </p>
                         </div>
-                        <button
+                        <TextureButtonWrapper
                             onClick={handleCopy}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${copied
-                                ? 'bg-green-500 text-white shadow-md'
-                                : 'bg-black dark:bg-white text-white dark:text-black hover:opacity-80'
-                                }`}
+                            variant={copied ? 'secondary' : 'primary'}
+                            className="text-[0.75rem] font-semibold"
                         >
                             {copied ? 'Copied!' : 'Copy'}
-                        </button>
+                        </TextureButtonWrapper>
                     </div>
                 </div>
 
                 {/* Social Share Grid */}
                 <div className="grid grid-cols-3 gap-3">
-                    <button
-                        onClick={() => handleShare('twitter')}
-                        className="flex flex-col items-center gap-2 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors group"
-                    >
-                        <div className="p-2 bg-black text-white rounded-full group-hover:scale-110 transition-transform">
+                    <div className="flex flex-col items-center gap-2">
+                        <TextureButtonWrapper
+                            onClick={() => handleShare('twitter')}
+                            variant="secondary"
+                            size="icon"
+                            className="bg-black text-white hover:scale-110"
+                        >
                             <Twitter className="w-4 h-4" />
-                        </div>
-                        <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400">Twitter</span>
-                    </button>
+                        </TextureButtonWrapper>
+                        <span className="text-[0.625rem] font-medium text-muted-foreground">Twitter</span>
+                    </div>
 
-                    <button
-                        onClick={() => handleShare('whatsapp')}
-                        className="flex flex-col items-center gap-2 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors group"
-                    >
-                        <div className="p-2 bg-[#25D366] text-white rounded-full group-hover:scale-110 transition-transform">
+                    <div className="flex flex-col items-center gap-2">
+                        <TextureButtonWrapper
+                            onClick={() => handleShare('whatsapp')}
+                            variant="secondary"
+                            size="icon"
+                            className="bg-[#25D366] text-white hover:scale-110"
+                        >
                             <MessageCircle className="w-4 h-4" />
-                        </div>
-                        <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400">WhatsApp</span>
-                    </button>
+                        </TextureButtonWrapper>
+                        <span className="text-[0.625rem] font-medium text-muted-foreground">WhatsApp</span>
+                    </div>
 
-                    <button
-                        onClick={() => handleShare('linkedin')}
-                        className="flex flex-col items-center gap-2 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors group"
-                    >
-                        <div className="p-2 bg-[#0077b5] text-white rounded-full group-hover:scale-110 transition-transform">
+                    <div className="flex flex-col items-center gap-2">
+                        <TextureButtonWrapper
+                            onClick={() => handleShare('linkedin')}
+                            variant="secondary"
+                            size="icon"
+                            className="bg-[#0077b5] text-white hover:scale-110"
+                        >
                             <Linkedin className="w-4 h-4" />
-                        </div>
-                        <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400">LinkedIn</span>
-                    </button>
+                        </TextureButtonWrapper>
+                        <span className="text-[0.625rem] font-medium text-muted-foreground">LinkedIn</span>
+                    </div>
                 </div>
 
             </div>

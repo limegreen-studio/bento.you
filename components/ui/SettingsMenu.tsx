@@ -16,17 +16,15 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { TextureButtonWrapper } from './TextureButtonWrapper';
 
 // Re-using themes from ThemePanel
-export type ThemeId = 'sunset-bliss' | 'ocean-breeze' | 'forest-zen' | 'rainbow' | 'grid' | 'stars';
+export type ThemeId = 'dither' | 'calm-frosted' | 'shadcn-white';
 
-export const THEMES: { id: ThemeId; name: string; colors: string[] }[] = [
-    { id: 'sunset-bliss', name: 'Sunset Bliss', colors: ['#f97316', '#fb923c', '#c2410c'] },
-    { id: 'ocean-breeze', name: 'Ocean Breeze', colors: ['#06b6d4', '#22d3ee', '#0891b2'] },
-    { id: 'forest-zen', name: 'Forest Zen', colors: ['#10b981', '#34d399', '#059669'] },
-    { id: 'rainbow', name: 'Rainbow', colors: ['#c7d2fe', '#e9d5ff', '#fbcfe8'] },
-    { id: 'grid', name: 'Geometric', colors: ['#e4e4e7', '#f4f4f5', '#d4d4d8'] },
-    { id: 'stars', name: 'Stardust', colors: ['#000000', '#1a1a1a', '#ffffff'] },
+export const THEMES: { id: ThemeId; name: string; colors: string[]; isDark?: boolean }[] = [
+    { id: 'dither', name: 'Dither', colors: ['#000000', '#1a1a1a', '#333333'], isDark: true },
+    { id: 'calm-frosted', name: 'Calm Frosted', colors: ['#e0f2f1', '#b2dfdb', '#80cbc4'], isDark: false },
+    { id: 'shadcn-white', name: 'Shadcn White', colors: ['#ffffff', '#f4f4f5', '#a855f7'], isDark: false },
 ];
 
 interface SettingsMenuProps {
@@ -122,7 +120,7 @@ export function SettingsMenu({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
                         transition={{ type: "spring", duration: 0.3 }}
-                        className="fixed bottom-20 left-4 z-50 w-80 bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
+                        className="fixed left-8  md:left-4 top-20 md:top-auto z-50 w-80 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
                     >
                         {/* Header Section */}
                         <div className="p-4 border-b border-zinc-100 dark:border-zinc-800/50">
@@ -132,14 +130,13 @@ export function SettingsMenu({
                             <div className="space-y-1.5">
                                 <label className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Change Username</label>
                                 <div className="relative group">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 font-medium text-sm">/</span>
                                     <input
                                         type="text"
                                         value={editUsername}
                                         onChange={(e) => setEditUsername(e.target.value)}
                                         onBlur={handleSaveUsername}
                                         onKeyDown={(e) => e.key === 'Enter' && handleSaveUsername()}
-                                        className="w-full bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700/50 rounded-lg pl-6 pr-8 py-2 text-sm font-semibold text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition-all"
+                                        className="w-full bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700/50 rounded-lg pl-2 py-2 text-sm font-semibold text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition-all"
                                     />
                                     {isSavingUser && (
                                         <div className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -191,7 +188,7 @@ export function SettingsMenu({
                                             {theme.colors.map((color, i) => (
                                                 <div
                                                     key={i}
-                                                    className="w-3 h-3 rounded-full border border-black/10 dark:border-white/10 shadow-sm"
+                                                    className="w-3 h-3 rounded-full border border-black/10 dark:border-white/10 sm"
                                                     style={{ backgroundColor: color }}
                                                 />
                                             ))}
@@ -213,13 +210,14 @@ export function SettingsMenu({
                                 <p className="text-sm font-medium text-zinc-900 dark:text-zinc-300 truncate">{email}</p>
                             </div>
 
-                            <button
+                            <TextureButtonWrapper
                                 onClick={() => signOut()}
-                                className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition-colors"
+                                variant="danger"
+                                className="w-full flex items-center gap-3 text-sm font-medium"
                             >
-                                <LogOut className="w-4 h-4" />
+                                {/* <LogOut className="w-4 h-4" /> */}
                                 Log Out
-                            </button>
+                            </TextureButtonWrapper>
                         </div>
                     </motion.div>
                 </>

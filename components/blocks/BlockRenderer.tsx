@@ -1,5 +1,6 @@
 import React from 'react';
 import { Block } from '@/core/types/block';
+import { ThemeId } from '@/components/ui/SettingsMenu';
 import SocialBlock from './SocialBlock';
 import ImageBlock from './ImageBlock';
 import TextBlock from './TextBlock';
@@ -13,12 +14,13 @@ import QuoteBlock from './QuoteBlock';
 interface BlockRendererProps {
     block: Block;
     onAddClick?: () => void;
+    currentTheme?: ThemeId;
 }
 
-const BlockRenderer: React.FC<BlockRendererProps> = ({ block, onAddClick }) => {
+const BlockRenderer: React.FC<BlockRendererProps> = ({ block, onAddClick, currentTheme }) => {
     switch (block.type) {
         case 'social':
-            return <SocialBlock block={block} />;
+            return <SocialBlock block={block} currentTheme={currentTheme} />;
         case 'image':
             return <ImageBlock block={block} />;
         case 'text':
@@ -48,5 +50,5 @@ const BlockRenderer: React.FC<BlockRendererProps> = ({ block, onAddClick }) => {
 export default React.memo(BlockRenderer, (prev, next) => {
     // Custom comparison if needed, but shallow comparison of block object is usually fine
     // provided we don't mutate the block object in place without creating a new reference.
-    return prev.block === next.block && prev.onAddClick === next.onAddClick;
+    return prev.block === next.block && prev.onAddClick === next.onAddClick && prev.currentTheme === next.currentTheme;
 });

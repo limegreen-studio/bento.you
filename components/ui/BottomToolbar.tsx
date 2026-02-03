@@ -15,6 +15,8 @@ import {
     Quote
 } from 'lucide-react';
 import { ShareModal } from './ShareModal';
+import { Texture } from '@react-three/postprocessing';
+import { TextureButtonWrapper } from './TextureButtonWrapper';
 
 interface BottomToolbarProps {
     onUpload?: (file: File) => void; // New prop for handling file uploads
@@ -138,7 +140,7 @@ const BottomToolbar: React.FC<BottomToolbarProps> = ({
                 `}>
                     <form
                         onSubmit={handleSubmit}
-                        className="flex items-center gap-2 bg-white dark:bg-zinc-900 p-1.5 pl-4 rounded-full shadow-2xl border border-zinc-200 dark:border-zinc-800 min-w-[320px]"
+                        className="flex items-center gap-2 bg-card p-1.5 pl-4 rounded-full shadow-2xl border border-border min-w-[320px]"
                     >
                         {(activeTool === 'text' || activeTool === 'quote') && (
                             <input
@@ -146,7 +148,7 @@ const BottomToolbar: React.FC<BottomToolbarProps> = ({
                                 placeholder={activeTool === 'quote' ? "Author" : "Title"}
                                 value={inputTitle}
                                 onChange={(e) => setInputTitle(e.target.value)}
-                                className="w-24 bg-transparent border-none outline-none text-sm font-semibold text-zinc-900 dark:text-white placeholder:text-zinc-400 shrink-0"
+                                className="w-24 bg-transparent border-none outline-none text-[0.875rem] font-semibold text-foreground placeholder:text-muted-foreground shrink-0"
                             />
                         )}
 
@@ -163,7 +165,7 @@ const BottomToolbar: React.FC<BottomToolbarProps> = ({
                             }
                             value={inputValue}
                             onChange={(e) => setInputValue(e.target.value)}
-                            className="flex-1 bg-transparent border-none outline-none text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 min-w-0"
+                            className="flex-1 bg-transparent border-none outline-none text-[0.875rem] text-foreground placeholder:text-muted-foreground min-w-0"
                         />
 
                         {inputValue.trim() === '' ? (
@@ -177,7 +179,7 @@ const BottomToolbar: React.FC<BottomToolbarProps> = ({
                                         console.error('Failed to read clipboard', err);
                                     }
                                 }}
-                                className="px-3 py-1.5 text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-full transition-colors"
+                                className="px-3 py-1.5 text-[0.75rem] font-semibold text-muted-foreground hover:text-foreground bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-full transition-colors"
                             >
                                 Paste
                             </button>
@@ -197,16 +199,17 @@ const BottomToolbar: React.FC<BottomToolbarProps> = ({
                 {/* Settings Menu Removed */}
 
                 {/* Main Toolbar Dock */}
-                <div className="pointer-events-auto bg-white/90 dark:bg-zinc-900/90 shadow-[0_8px_40px_rgba(0,0,0,0.12)] border border-white/20 dark:border-zinc-800/50 rounded-full p-1.5 flex items-center gap-1 backdrop-blur-2xl ring-1 ring-black/5 dark:ring-white/5">
+                <div className="pointer-events-auto bg-white/90 dark:bg-zinc-900/90 [0_8px_40px_rgba(0,0,0,0.12)] border border-white/20 dark:border-zinc-800/50 rounded-full p-1.5 flex items-center gap-1 backdrop-blur-2xl ring-1 ring-black/5 dark:ring-white/5">
 
                     {/* Share Button */}
-                    <button
+                    <TextureButtonWrapper
+                        size="icon"
                         onClick={() => setIsShareModalOpen(true)}
-                        className="bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-full text-xs font-bold shadow-sm transition-all hover:opacity-80 active:scale-95 flex items-center gap-2 mr-1"
+                        className="mr-1"
                     >
-                        <Share2 className="w-3 h-3" />
-                        <span id="share-btn-text">Share</span>
-                    </button>
+                         <Share2 className="w-3 h-3" /> 
+                        <p className='px-1'>Share</p>
+                    </TextureButtonWrapper>
 
                     {/* Add Link */}
                     <button

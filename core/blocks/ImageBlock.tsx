@@ -33,7 +33,7 @@ const ImageBlock: React.FC<ImageBlockProps> = ({ block }) => {
                 </div>
             )}
             {data.title && (
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                <div className="absolute bottom-0 left-0 right-0 p-4  o-t from-black/60 to-transparent">
                     <p className="text-white font-medium truncate">{data.title}</p>
                 </div>
             )}

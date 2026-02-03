@@ -20,6 +20,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "pub-*.r2.dev", // Specific public R2 buckets
       },
+      {
+        protocol: "https",
+        hostname: "imgs.search.brave.com",
+      },
+      {
+        protocol: "https",
+        hostname: "media.tenor.com",
+      },
     ],
   },
 };

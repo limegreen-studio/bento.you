@@ -11,6 +11,7 @@ export type BlockType =
 
 export interface BlockData {
   title?: string;
+  subtitle?: string;
   url?: string;
   imageUrl?: string;
   videoUrl?: string;

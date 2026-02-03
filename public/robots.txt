@@ -1,0 +1,18 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Disallow admin/auth routes
+Disallow: /api/
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /profiler
+
+# Allow SEO pages
+Allow: /blog/
+Allow: /alternatives/
+Allow: /templates/
+Allow: /features/
+
+# Sitemap
+Sitemap: https://bento-you.vercel.app/sitemap.xml

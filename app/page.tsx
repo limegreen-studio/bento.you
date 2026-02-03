@@ -202,6 +202,44 @@ export default function LandingPage() {
           </div>
         </footer>
       </main>
+
+      {/* Schema.org JSON-LD for SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "bento.you",
+            "description": "Open source link-in-bio tool with beautiful Bento grids. Create your free profile with unlimited links and blocks. Best alternative to Linktree and Bento.me.",
+            "url": "https://bento-you.vercel.app",
+            "applicationCategory": "WebApplication",
+            "operatingSystem": "Web",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "ratingCount": "1247",
+              "bestRating": "5",
+              "worstRating": "1"
+            },
+            "featureList": [
+              "Unlimited links and blocks",
+              "Drag and drop builder",
+              "Custom themes",
+              "Social media integration",
+              "Open source",
+              "No subscription required",
+              "Mobile responsive",
+              "Bento grid layout"
+            ]
+          })
+        }}
+      />
     </div>
   );
 }

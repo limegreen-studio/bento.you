@@ -1,0 +1,21 @@
+{
+  "name": "bento.you - Open Source Link in Bio",
+  "short_name": "bento.you",
+  "description": "Create your free link-in-bio with bento.you - the open source alternative to Linktree & Bento.me",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/bento-you.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/bento-you.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

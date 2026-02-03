@@ -120,7 +120,7 @@ export function SettingsMenu({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
                         transition={{ type: "spring", duration: 0.3 }}
-                        className="fixed left-8  md:left-4 top-20 md:top-auto z-50 w-80 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
+                        className="fixed left-8 md:left-8 top-20 md:top-auto md:bottom-8 z-50 w-80 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
                     >
                         {/* Header Section */}
                         <div className="p-4 border-b border-zinc-100 dark:border-zinc-800/50">

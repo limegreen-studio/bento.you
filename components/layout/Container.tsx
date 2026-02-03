@@ -386,33 +386,20 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
 
                             {/* Delete Button - Outside the drag handle for separate clicking */}
                             {isEditMode && !isLandingPage && (
-                                currentTheme === 'shadcn-white' ? (
-                                    <div className="absolute -top-3 -right-3 z-[100]">
-                                        <TextureButtonWrapper
-                                            onClick={(e) => {
-                                                e?.preventDefault();
-                                                e?.stopPropagation();
-                                                onDeleteBlock(block.id);
-                                            }}
-                                            variant="danger"
-                                            className="p-1.5 rounded-full opacity-100 transition-all hover:scale-110 cursor-pointer"
-                                        >
-                                            <X className="w-4 h-4" />
-                                        </TextureButtonWrapper>
-                                    </div>
-                                ) : (
-                                    <button
+                                <div className="absolute -top-3 -right-3 z-[100]">
+                                    <TextureButtonWrapper
                                         onClick={(e) => {
-                                            e.preventDefault();
-                                            e.stopPropagation();
+                                            e?.preventDefault();
+                                            e?.stopPropagation();
                                             onDeleteBlock(block.id);
                                         }}
-                                        onMouseDown={(e) => e.stopPropagation()}
-                                        className="absolute -top-3 -right-3 z-[100] bg-red-500 text-white p-1.5 rounded-full lg opacity-100 transition-all hover:bg-red-600 hover:scale-110 cursor-pointer"
+                                        variant="danger"
+                                        size="icon"
+                                        className="opacity-100 transition-all hover:scale-110 cursor-pointer"
                                     >
                                         <X className="w-4 h-4" />
-                                    </button>
-                                )
+                                    </TextureButtonWrapper>
+                                </div>
                             )}
 
                             {/* Resize Controls - Outside the drag handle */}

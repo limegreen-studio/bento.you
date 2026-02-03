@@ -10,9 +10,8 @@ export default async function UserBentoPage({ params }: { params: Promise<{ slug
     // Await params for Next.js 15+
     const { slug } = await params;
 
-    // Find user by username (case-insensitive for better UX?)
-    // For now exact match to match creation logic
-    const userDoc = await User.findOne({ username: slug }).lean();
+    // Find user by username (case-insensitive)
+    const userDoc = await User.findOne({ username: { $regex: new RegExp(`^${slug}$`, 'i') } }).lean();
 
     if (!userDoc) {
         return notFound();

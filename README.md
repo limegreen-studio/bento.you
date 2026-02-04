@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <img src="./public/readme.png" alt="Bento.you Banner" width="100%">
+  
+  # Bento.you
+  
+  <p align="center">
+    <strong>One link for everything you. Open Source and free to use.</strong>
+  </p>
+</div>
 
-## Getting Started
+## About
 
-First, run the development server:
+**Bento.you** is a beautiful, open-source link-in-bio tool that lets you create your own personal Bento grid profile. Designed with a focus on simplicity and elegance, Bento.you empowers you to showcase all your links, social profiles, content, and more in a visually stunning layout.
+
+Basically all the below stuff are corporate talk, the main focus is to replace bento.me with a proper open source product that focuses on Design.
+
+Built with modern web technologies including Next.js, React, and Tailwind CSS, Bento.you offers a seamless drag-and-drop experience with multiple themes, including our signature frosted glass aesthetic inspired by nature's beauty.
+
+Whether you're a creator, developer, designer, or anyone who wants a unique corner of the internet, Bento.you gives you complete control over your online presence. No subscriptions, no limitations, no corporate interference.
+
+We believe in the open web. We believe in giving users full ownership of their digital identity. That's why Bento.you will always remain free and open source.
+
+**We will not sell our souls to any company. We are committed to staying open source forever.**
+
+Developed with ❤️ by **Lime Green Studios**.
+
+## ✨ Features
+
+- 🎨 **Beautiful Themes** - Choose from Calm Frosted, Dither, and Shadcn White themes
+- 🎯 **Drag & Drop Builder** - Intuitive grid-based layout system
+- 📱 **Fully Responsive** - Optimized for all devices and screen sizes
+- 🔗 **Unlimited Links** - Add as many links and blocks as you want
+- 🎭 **Custom Blocks** - Social links, quotes, images, videos, and more
+- ⚡ **Lightning Fast** - Built with Next.js for optimal performance
+- 🔒 **Privacy First** - Your data belongs to you
+- 🌐 **No Vendor Lock-in** - Truly open source, MIT licensed
+
+## 🚀 Getting Started
 
 ```bash
+# Clone the repository
+git clone https://github.com/limegreen-studio/bento.you.git
+
+# Install dependencies
+cd bento.you
+npm install
+
+# Set up environment variables
+cp .env.example .env.local
+# Add your Clerk, MongoDB, and R2 credentials
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see your app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🤝 Contributing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Contributions are **always welcome**! Whether it's bug fixes, new features, documentation improvements, or design enhancements - we'd love your help.
 
-## Learn More
+Please feel free to:
+- 🐛 Report bugs
+- 💡 Suggest new features
+- 🔧 Submit pull requests
+- 📖 Improve documentation
+- 🎨 Contribute designs
 
-To learn more about Next.js, take a look at the following resources:
+Check out our [Contributing Guidelines](CONTRIBUTING.md) to get started.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ⭐ Show Your Support
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If you find Bento.you useful, please consider giving it a star on GitHub! It helps us grow and motivates us to keep improving the project.
 
-## Deploy on Vercel
+[![Star on GitHub](https://img.shields.io/github/stars/limegreen-studio/bento.you?style=social)](https://github.com/limegreen-studio/bento.you)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🙏 Contributors
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Thanks to all the amazing people who have contributed to this project:
+
+<a href="https://github.com/limegreen-studio/bento.you/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=limegreen-studio/bento.you" />
+</a>
+
+## 📄 License
+
+MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+  <p>Made with ❤️ by <strong>Lime Green Studios</strong></p>
+  <p>
+    <a href="https://bento-you.vercel.app">Website</a> •
+    <a href="https://github.com/limegreen-studio/bento.you/issues">Issues</a> •
+    <a href="https://github.com/limegreen-studio/bento.you/discussions">Discussions</a>
+  </p>
+</div>

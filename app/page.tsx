@@ -244,7 +244,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <span className="text-white/70 font-medium drop-shadow-lg">© 2026 bento.you that's truly Open Source.</span>
             <div className="flex items-center gap-6">
-              <a href="https://github.com/limegreen-studio/bento-you" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors drop-shadow-lg">
+              <a href="https://github.com/limegreen-studio/bento.you" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors drop-shadow-lg">
                 <Github className="w-5 h-5" />
               </a>
             </div>

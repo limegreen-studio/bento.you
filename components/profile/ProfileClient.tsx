@@ -4,6 +4,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { SignInButton, SignUpButton } from "@clerk/nextjs";
 
 import Container from "@/components/layout/Container";
 import BottomToolbar from "@/components/ui/BottomToolbar";
@@ -628,6 +629,40 @@ export default function ProfileClient({ user, isOwner = false }: ProfileClientPr
                             onCrop={handleCropComplete}
                             onCancel={() => setCropImage(null)}
                         />
+                    )}
+
+                    {/* Footer for non-signed-in users */}
+                    {!isOwner && (
+                        <div className="fixed bottom-8 left-8 z-50 hidden md:flex flex-row gap-16">
+                            <SignInButton mode="modal">
+                                <button className={`text-sm font-semibold cursor-pointer ${currentTheme === 'shadcn-white' ? 'text-black/60' : 'text-white/60'}`}>
+                                    Log in
+                                </button>
+                            </SignInButton>
+                            <SignUpButton mode="modal">
+                                <button className={`text-sm font-semibold cursor-pointer ${currentTheme === 'shadcn-white' ? 'text-black' : 'text-white'}`}>
+                                    Create your own
+                                </button>
+                            </SignUpButton>
+                        </div>
+                    )}
+
+                    {/* Mobile Footer for non-signed-in users */}
+                    {!isOwner && (
+                        <div className=" bottom-0 left-0 right-0 z-50 lg:hidden ">
+                            <div className="flex items-center justify-center gap-24">
+                                <SignInButton mode="modal">
+                                <button className={`text-sm font-semibold cursor-pointer ${currentTheme === 'shadcn-white' ? 'text-black/60' : 'text-white/60'}`}>
+                                    Log in
+                                </button>
+                            </SignInButton>
+                            <SignUpButton mode="modal">
+                                <button className={`text-sm font-semibold cursor-pointer ${currentTheme === 'shadcn-white' ? 'text-black' : 'text-white'}`}>
+                                    Create your own
+                                </button>
+                            </SignUpButton>
+                            </div>
+                        </div>
                     )}
 
                 </div>

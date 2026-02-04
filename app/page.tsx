@@ -143,7 +143,19 @@ export default function LandingPage() {
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-6 md:px-12"
       >
         <div className="flex items-center gap-2">
-          <span className="font-bold text-2xl tracking-tight text-white drop-shadow-lg">bento.you</span>
+          <div className="relative">
+            <span className="font-bold text-2xl tracking-tight text-white drop-shadow-lg">bento.you</span>
+            <span 
+              className="absolute -top-2 -left-2 text-lg md:text-2xl z-10 font-bold text-black drop-shadow-lg"
+              style={{
+                fontFamily: 'var(--font-caveat)',
+                transform: 'rotate(-12deg)',
+                transformOrigin: 'bottom left'
+              }}
+            >
+              Beta
+            </span>
+          </div>
         </div>
         <div className="flex items-center gap-3">
           <SignedOut>

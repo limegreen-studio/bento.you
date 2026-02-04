@@ -9,7 +9,6 @@ import { useRouter } from "next/navigation";
 import Container from "@/components/layout/Container";
 import { Block } from "@/core/types/block";
 import { useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function LandingPage() {
@@ -124,16 +123,17 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-black opacity-95 relative overflow-x-hidden">
       {/* Mountain Background */}
-      <div className="fixed opacity-95 inset-0 -z-10">
-        <Image
-          src="/mountain.png"
-          alt="Mountain background"
-          fill
-          className="object-cover"
-          priority
-          quality={100}
-        />
-      </div>
+      <div
+        className="fixed opacity-95 top-0 left-0 w-full h-screen -z-10"
+        style={{
+          backgroundImage: 'url(/mountain.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center center',
+          backgroundRepeat: 'no-repeat',
+          height: '100vh',
+          willChange: 'auto'
+        }}
+      />
 
       {/* Navigation */}
       <motion.nav

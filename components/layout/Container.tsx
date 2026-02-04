@@ -64,6 +64,11 @@ interface ContainerProps {
 const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock, onLayoutChange, isLandingPage = false, currentTheme }) => {
     const [currentBreakpoint, setCurrentBreakpoint] = useState<string>('lg');
     const currentBreakpointRef = React.useRef<string>('lg');
+    const [touchedBlockId, setTouchedBlockId] = useState<string | null>(null);
+    const touchTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+    const [longPressedBlockId, setLongPressedBlockId] = useState<string | null>(null);
+    const longPressTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+    const [isDraggingEnabled, setIsDraggingEnabled] = useState<boolean>(false);
 
     // Theme-based block styling
     const getBlockClassName = () => {
@@ -251,6 +256,22 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
         }, 16); // ~60fps
     };
 
+    // Cleanup touch timeouts on unmount
+    React.useEffect(() => {
+        return () => {
+            if (touchTimeoutRef.current) {
+                clearTimeout(touchTimeoutRef.current);
+            }
+            if (longPressTimeoutRef.current) {
+                clearTimeout(longPressTimeoutRef.current);
+            }
+        };
+    }, []);
+
+    // Determine if dragging should be enabled based on device type
+    const isMobileBreakpoint = ['xs', 'xxs', 'sm'].includes(currentBreakpoint);
+    const shouldEnableDragging = isEditMode && (!isMobileBreakpoint || isDraggingEnabled);
+
     return (
         <div className={`w-full mx-auto p-4 md:p-8 mb-32 ${currentTheme === 'calm-frosted' ? 'calm-frosted-theme' : currentTheme === 'dither' ? 'dither-theme' : 'shadcn-white-theme'}`}>
             <ResponsiveGridLayout
@@ -261,7 +282,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                 rowHeight={160}
                 margin={[16, 16]}
                 containerPadding={[0, 0]}
-                isDraggable={isEditMode}
+                isDraggable={shouldEnableDragging}
                 isResizable={false}
                 onLayoutChange={handleLayoutChange}
                 onBreakpointChange={handleBreakpointChange}
@@ -269,6 +290,10 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                 onDragStop={() => {
                     vibrate();
                     stopAutoScroll();
+                    // Reset dragging enabled state on mobile
+                    if (isMobileBreakpoint) {
+                        setIsDraggingEnabled(false);
+                    }
                 }}
                 onDrag={(_layout: RGLLayoutItem[], _oldItem: RGLLayoutItem, _newItem: RGLLayoutItem, _placeholder: RGLLayoutItem, e: MouseEvent, _element: HTMLElement) => {
                     if (!e) return;
@@ -349,7 +374,57 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                         : (block.layouts?.desktop || { w: block.w, h: block.h });
 
                     return (
-                        <div key={block.id} className={`relative group/container bg-transparent !overflow-visible hover:z-50 transition-none`}>
+                        <div
+                            key={block.id}
+                            className={`relative group/container bg-transparent !overflow-visible transition-none ${
+                                touchedBlockId === block.id ? 'z-[200]' : 'hover:z-50'
+                            }`}
+                            onTouchStart={(e) => {
+                                if (isEditMode) {
+                                    // Check if touch started on resize button or delete button
+                                    const target = e.target as HTMLElement;
+                                    if (target.closest('.resize-controls') || target.closest('button')) {
+                                        return; // Don't trigger long press for button touches
+                                    }
+
+                                    // Show resize buttons
+                                    if (touchTimeoutRef.current) {
+                                        clearTimeout(touchTimeoutRef.current);
+                                    }
+                                    setTouchedBlockId(block.id);
+                                    touchTimeoutRef.current = setTimeout(() => {
+                                        setTouchedBlockId(null);
+                                    }, 2000); // 2 seconds timeout
+
+                                    // Start long press timer for drag enable on mobile (only if NOT landing page)
+                                    if (isMobileBreakpoint && !isLandingPage) {
+                                        if (longPressTimeoutRef.current) {
+                                            clearTimeout(longPressTimeoutRef.current);
+                                        }
+                                        longPressTimeoutRef.current = setTimeout(() => {
+                                            setIsDraggingEnabled(true);
+                                            vibrate(); // Haptic feedback when drag is enabled
+                                        }, 500); // 500ms long press
+                                    }
+                                }
+                            }}
+                            onTouchEnd={() => {
+                                if (isEditMode && !isLandingPage && isMobileBreakpoint) {
+                                    // Clear long press timer if touch ends before 500ms
+                                    if (longPressTimeoutRef.current) {
+                                        clearTimeout(longPressTimeoutRef.current);
+                                    }
+                                }
+                            }}
+                            onTouchMove={() => {
+                                if (isEditMode && !isLandingPage && isMobileBreakpoint) {
+                                    // Clear long press if finger moves (not a long press, it's a scroll)
+                                    if (!isDraggingEnabled && longPressTimeoutRef.current) {
+                                        clearTimeout(longPressTimeoutRef.current);
+                                    }
+                                }
+                            }}
+                        >
 
                             {/* Collision/Placement Indicator (Active only when dragging ideally, but simple dash border acts as one too) */}
                             {isEditMode && !isLandingPage && (
@@ -360,11 +435,21 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                 />
                             )}
 
-                            {/* DRAG HANDLE OVERLAY: Only visible in edit mode. */}
+                            {/* DRAG HANDLE OVERLAY: Only visible in edit mode and active when dragging is enabled on mobile. */}
                             {isEditMode && (
-                                <div className="grid-drag-handle absolute inset-0 z-20 cursor-move rounded-xl  group-hover/container:bg-white/5 transition-colors">
-                                    {/* Optional: Add a visual indicator in the center or corner if desired, 
-                                    but for now keep it minimal as an invisible tap target */}
+                                <div className={`grid-drag-handle absolute inset-0 z-20 rounded-xl transition-colors ${
+                                    shouldEnableDragging
+                                        ? 'cursor-move group-hover/container:bg-white/5'
+                                        : isMobileBreakpoint
+                                            ? 'cursor-default'
+                                            : 'cursor-move group-hover/container:bg-white/5'
+                                }`}>
+                                    {/* Visual indicator for long press on mobile */}
+                                    {isMobileBreakpoint && isDraggingEnabled && (
+                                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-medium text-white pointer-events-none">
+                                            Drag Mode
+                                        </div>
+                                    )}
                                 </div>
                             )}
 
@@ -411,19 +496,40 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                             {/* Resize Controls - Outside the drag handle */}
                             {isEditMode && (
                                 <div
-                                    className={`absolute -bottom-12 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1 backdrop-blur-md text-white px-2 py-1.5 rounded-full 2xl opacity-0 group-hover/container:opacity-100 transition-opacity duration-200 delay-300 group-hover/container:delay-0 border ${
-                                        currentTheme === 'calm-frosted' 
-                                            ? 'bg-black/70 border-black/20' 
+                                    className={`resize-controls absolute -bottom-12 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1 backdrop-blur-md text-white px-2 py-1.5 rounded-full 2xl transition-opacity duration-200 border ${
+                                        touchedBlockId === block.id
+                                            ? 'opacity-100'
+                                            : 'opacity-0 group-hover/container:opacity-100 delay-300 group-hover/container:delay-0'
+                                    } ${
+                                        currentTheme === 'calm-frosted'
+                                            ? 'bg-black/70 border-black/20'
                                             : 'bg-black/90 dark:bg-zinc-800/90 border-white/10'
                                     }`}
                                     onMouseDown={(e) => e.stopPropagation()}
+                                    onTouchStart={(e) => {
+                                        e.stopPropagation();
+                                        if (touchTimeoutRef.current) {
+                                            clearTimeout(touchTimeoutRef.current);
+                                        }
+                                        setTouchedBlockId(block.id);
+                                        touchTimeoutRef.current = setTimeout(() => {
+                                            setTouchedBlockId(null);
+                                        }, 2000); // Keep visible for 2 seconds after touch
+                                    }}
+                                    onTouchEnd={(e) => e.stopPropagation()}
                                 >
                                     {/* 1x1 Small */}
                                     <button
                                         onClick={() => handleResize(block.id, 1, 1)}
-                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
-                                            currentLayout.w === 1 && currentLayout.h === 1 
-                                                ? 'bg-white/30 text-white' 
+                                        onTouchEnd={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            handleResize(block.id, 1, 1);
+                                            vibrate();
+                                        }}
+                                        className={`p-2 rounded-full hover:bg-white/20 active:bg-white/40 transition-colors ${
+                                            currentLayout.w === 1 && currentLayout.h === 1
+                                                ? 'bg-white/30 text-white'
                                                 : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
                                         }`}
                                         title="Small"
@@ -437,9 +543,15 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     {!(block.type === 'social' && block.data.platform === 'github') && (
                                         <button
                                             onClick={() => handleResize(block.id, 2, 1)}
-                                            className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
-                                                currentLayout.w === 2 && currentLayout.h === 1 
-                                                    ? 'bg-white/30 text-white' 
+                                            onTouchEnd={(e) => {
+                                                e.preventDefault();
+                                                e.stopPropagation();
+                                                handleResize(block.id, 2, 1);
+                                                vibrate();
+                                            }}
+                                            className={`p-2 rounded-full hover:bg-white/20 active:bg-white/40 transition-colors ${
+                                                currentLayout.w === 2 && currentLayout.h === 1
+                                                    ? 'bg-white/30 text-white'
                                                     : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
                                             }`}
                                             title="Wide"
@@ -453,9 +565,15 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     {/* 1x2 Vertical (Tall) */}
                                     <button
                                         onClick={() => handleResize(block.id, 1, 2)}
-                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
-                                            currentLayout.w === 1 && currentLayout.h === 2 
-                                                ? 'bg-white/30 text-white' 
+                                        onTouchEnd={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            handleResize(block.id, 1, 2);
+                                            vibrate();
+                                        }}
+                                        className={`p-2 rounded-full hover:bg-white/20 active:bg-white/40 transition-colors ${
+                                            currentLayout.w === 1 && currentLayout.h === 2
+                                                ? 'bg-white/30 text-white'
                                                 : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
                                         }`}
                                         title="Tall"
@@ -468,9 +586,15 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     {/* 2x2 Large */}
                                     <button
                                         onClick={() => handleResize(block.id, 2, 2)}
-                                        className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
-                                            currentLayout.w === 2 && currentLayout.h === 2 
-                                                ? 'bg-white/30 text-white' 
+                                        onTouchEnd={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            handleResize(block.id, 2, 2);
+                                            vibrate();
+                                        }}
+                                        className={`p-2 rounded-full hover:bg-white/20 active:bg-white/40 transition-colors ${
+                                            currentLayout.w === 2 && currentLayout.h === 2
+                                                ? 'bg-white/30 text-white'
                                                 : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
                                         }`}
                                         title="Large"

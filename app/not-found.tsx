@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { TextureButtonWrapper } from '@/components/ui/TextureButtonWrapper';
 
 export default function NotFound() {
     return (
@@ -13,20 +16,21 @@ export default function NotFound() {
                 </div>
 
                 <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl">
-                    Page not found
+                    Bento not found
                 </h1>
 
-                <p className="text-lg text-zinc-600 dark:text-zinc-400">
-                    Oops! It seems like this Bento box is empty. The user you are looking for doesn't exist or has moved.
+                <p className="text-lg leading-[20px] tracking-tighter text-zinc-600 dark:text-zinc-400">
+                   <span className='font-bold'>Oops!</span> It seems like this Bento box is empty. <br /> The user you are looking for doesn't exist
                 </p>
 
-                <div className="pt-6">
-                    <Link
-                        href="/"
-                        className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-zinc-900 rounded-full hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 transition-all duration-200 lg hover:scale-105 active:scale-95"
+                <div className="pt-6 mx-20 md:mx-32 my-1 items-center flex justify-center">
+                    <TextureButtonWrapper
+                        variant="primary"
+                        className=""
+                        onClick={() => window.location.href = '/profiler'}
                     >
-                        Create your own Bento
-                    </Link>
+                        Claim your own Bento
+                    </TextureButtonWrapper>
                 </div>
 
                 <div className="pt-12">

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Layout, Sparkles } from "lucide-react";
 import { useUser } from "@clerk/nextjs";
 import { toast } from "sonner";
+import { TextureButtonWrapper } from "@/components/ui/TextureButtonWrapper";
 
 export default function Home() {
     const { user, isLoaded } = useUser();
@@ -101,14 +102,16 @@ export default function Home() {
 
     return (
         <div className="min-h-screen bg-zinc-50 dark:bg-black flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            {/* Background Gradients */}
-            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[100px]" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[100px]" />
+            {/* Background Image */}
+            <div className="absolute inset-0 z-0">
+                <img src="/mountain.png" alt="" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 " />
+            </div>
 
-            <div className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-3xl xl border border-zinc-100 dark:border-zinc-800 p-8 relative z-10">
+            <div className="w-full max-w-md bg-white/20 dark:bg-zinc-900/70 backdrop-blur-xl rounded-3xl xl border border-zinc-100 dark:border-zinc-800 p-8 relative z-10">
                 <div className="text-center mb-8">
-                    <div className="w-16 h-16 bg-black dark:bg-white rounded-2xl mx-auto flex items-center justify-center mb-4 lg transform -rotate-6">
-                        <Layout className="w-8 h-8 text-white dark:text-black" />
+                    <div className="w-16 h-16 mx-auto flex items-center justify-center mb-4 transform -rotate-6">
+                        <img src="/bento-you.png" alt="Bento" className="w-16 rounded-xl h-16" />
                     </div>
                     <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">Claim your Bento</h1>
                     <p className="text-zinc-500 dark:text-zinc-400 mt-2">Create your unique corner of the internet.</p>
@@ -122,8 +125,8 @@ export default function Home() {
 
                 <form className="space-y-6" onSubmit={handleSubmit}>
                     {/* Avatar Selection */}
-                    <div className="flex justify-center">
-                        <div className="relative group cursor-pointer">
+                    <div className="flex p-2 justify-center">
+                        <div className=" relative group cursor-pointer">
                             <div className="w-24 h-24 rounded-full bg-zinc-100 dark:bg-zinc-800 border-2 border-dashed border-zinc-300 dark:border-zinc-700 flex items-center justify-center overflow-hidden hover:border-black dark:hover:border-white transition-colors" onClick={() => document.getElementById('avatar-upload')?.click()}>
                                 {avatar || user?.imageUrl ? (
                                     <img src={avatar || user?.imageUrl} alt="Avatar" className="w-full h-full object-cover" />
@@ -139,8 +142,15 @@ export default function Home() {
                                 className="hidden"
                                 accept="image/*"
                             />
-                            <div className="absolute bottom-0 right-0 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center border-2 border-white sm pointer-events-none">
-                                <span className="text-xs font-bold">+</span>
+                            <div className="absolute bottom-0 right-0 pointer-events-auto">
+                                <TextureButtonWrapper
+                                    onClick={() => document.getElementById('avatar-upload')?.click()}
+                                    variant="primary"
+                                    size="icon"
+                                    className="w-8 h-8 "
+                                >
+                                    <span className="text-xs font-bold">+</span>
+                                </TextureButtonWrapper>
                             </div>
                         </div>
                     </div>
@@ -150,14 +160,14 @@ export default function Home() {
                             <div className="absolute -inset-[2px]  rounded-[2rem] blur opacity-25 group-hover:opacity-60 transition duration-500"></div>
                             <div className="relative flex items-center bg-white dark:bg-zinc-900 rounded-3xl p-1.5 xl transition-colors">
                                 <div className="flex items-center gap-2 bg-zinc-100 dark:bg-zinc-800/80 backdrop-blur px-4 py-3 rounded-2xl text-zinc-500 dark:text-zinc-400 font-medium text-sm select-none">
-                                    <span>bento.me</span>
+                                    <span>bento.you</span>
                                     <span className="text-zinc-300 dark:text-zinc-600">/</span>
                                 </div>
                                 <input
                                     type="text"
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
-                                    className="block w-full border-0 bg-transparent py-2.5 pl-3 text-zinc-900 dark:text-white placeholder:text-zinc-500 focus:ring-0 outline-none text-lg font-bold tracking-tight"
+                                    className="block w-full border-0 bg-transparent py-2.5 pl-3 text-zinc-900 dark:text-white placeholder:text-zinc-500 outline-none text-lg font-bold tracking-tight"
                                     placeholder="username"
                                     required
                                     disabled={isSubmitting}
@@ -174,7 +184,7 @@ export default function Home() {
                                 <textarea
                                     value={bio}
                                     onChange={(e) => setBio(e.target.value)}
-                                    className="block w-full border-0 bg-transparent p-0 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:ring-0 sm:text-sm sm:leading-6 resize-none font-medium"
+                                    className="block w-full border-0 bg-transparent p-0 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:ring-0 focus:outline-none sm:text-sm sm:leading-6 resize-none font-medium"
                                     placeholder="Designer, developer, dreamer..."
                                     rows={3}
                                     disabled={isSubmitting}
@@ -183,22 +193,20 @@ export default function Home() {
                         </div>
                     </div>
 
-                    <button
-                        type="submit"
+                    <TextureButtonWrapper
+                        onClick={handleSubmit}
                         disabled={isSubmitting}
-                        className="group relative flex w-full justify-center rounded-full bg-black dark:bg-white px-3 py-3 text-sm font-semibold text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+                        variant="primary"
+                        className="w-full"
                     >
                         {isSubmitting ? (
                             <span>Creating...</span>
                         ) : (
-                            <>
-                                <div className="absolute -inset-0.5  rounded-full blur opacity-30 group-hover:opacity-70 transition duration-500"></div>
-                                <span className="relative flex items-center gap-2">
-                                    Create Bento <ArrowRight className="w-4 h-4" />
-                                </span>
-                            </>
+                            <span className="flex items-center gap-2 justify-center">
+                                Create Bento <ArrowRight className="w-4 h-4" />
+                            </span>
                         )}
-                    </button>
+                    </TextureButtonWrapper>
                 </form>
             </div>
         </div>

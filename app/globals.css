@@ -331,3 +331,21 @@ html.lenis, html.lenis body {
 .shadcn-white-theme {
   background-color: #ffffff;
 }
+
+/* Pastel Rainbow Gradient Text */
+.rainbow {
+  background: linear-gradient(
+    90deg,
+    #ffb3ba 0%,    /* pastel pink */
+    #ff9d2e 16%,   /* pastel peach */
+    #ffff40 33%,   /* pastel yellow */
+    #baffc9 50%,   /* pastel mint */
+    #bae1ff 66%,   /* pastel blue */
+    #e0bbff 83%,   /* pastel lavender */
+    #ffb3ba 100%   /* pastel pink */
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}

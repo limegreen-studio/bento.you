@@ -341,6 +341,12 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                 {blocks.map((block, index) => {
                     // Check if we've seen this block before
                     const hasAnimated = renderedBlocksRef.current.has(block.id);
+                    
+                    // Get current layout for this block from the layouts object
+                    const isMobile = ['xs', 'xxs', 'sm'].includes(currentBreakpoint);
+                    const currentLayout = isMobile 
+                        ? (block.layouts?.mobile || { w: Math.min(block.w, 2), h: block.h })
+                        : (block.layouts?.desktop || { w: block.w, h: block.h });
 
                     return (
                         <div key={block.id} className={`relative group/container bg-transparent !overflow-visible hover:z-50 transition-none`}>
@@ -416,7 +422,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     <button
                                         onClick={() => handleResize(block.id, 1, 1)}
                                         className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
-                                            block.w === 1 && block.h === 1 
+                                            currentLayout.w === 1 && currentLayout.h === 1 
                                                 ? 'bg-white/30 text-white' 
                                                 : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
                                         }`}
@@ -432,7 +438,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                         <button
                                             onClick={() => handleResize(block.id, 2, 1)}
                                             className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
-                                                block.w === 2 && block.h === 1 
+                                                currentLayout.w === 2 && currentLayout.h === 1 
                                                     ? 'bg-white/30 text-white' 
                                                     : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
                                             }`}
@@ -448,7 +454,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     <button
                                         onClick={() => handleResize(block.id, 1, 2)}
                                         className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
-                                            block.w === 1 && block.h === 2 
+                                            currentLayout.w === 1 && currentLayout.h === 2 
                                                 ? 'bg-white/30 text-white' 
                                                 : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
                                         }`}
@@ -463,7 +469,7 @@ const Container: React.FC<ContainerProps> = ({ blocks, isEditMode, onDeleteBlock
                                     <button
                                         onClick={() => handleResize(block.id, 2, 2)}
                                         className={`p-2 rounded-full hover:bg-white/20 transition-colors ${
-                                            block.w === 2 && block.h === 2 
+                                            currentLayout.w === 2 && currentLayout.h === 2 
                                                 ? 'bg-white/30 text-white' 
                                                 : currentTheme === 'calm-frosted' ? 'text-white' : 'text-white/70'
                                         }`}

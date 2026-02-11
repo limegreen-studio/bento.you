@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.975.0",
+    "@aws-sdk/client-s3": "^3.987.0",
     "@clerk/nextjs": "^6.36.10",
     "@radix-ui/react-slot": "^1.2.4",
     "@react-three/fiber": "^9.5.0",
